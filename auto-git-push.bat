@@ -3,7 +3,8 @@ REM Script de Auto-commit e Push com rastreamento automático
 
 setlocal enabledelayedexpansion
 
-for /f "tokens=2-4 delims=/ " %%a in ('date /t') do (set mydate=%%c-%%a-%%b)
+REM Extrai data no formato DD/MM/YYYY e converte para YYYY-MM-DD
+for /f "tokens=1-3 delims=/ " %%a in ('date /t') do (set mydate=%%c-%%b-%%a)
 for /f "tokens=1-2 delims=/:" %%a in ('time /t') do (set mytime=%%a:%%b)
 
 
